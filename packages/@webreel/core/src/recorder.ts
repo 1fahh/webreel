@@ -94,6 +94,9 @@ export class Recorder {
         "mjpeg",
         "-i",
         "pipe:0",
+        // A zoom that does not divide the viewport (e.g. 1920 / 1.4) gives odd frame sizes, which libx264 refuses.
+        "-vf",
+        "scale=trunc(iw/2)*2:trunc(ih/2)*2",
         "-c:v",
         "libx264",
         "-preset",

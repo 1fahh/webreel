@@ -214,7 +214,8 @@ export async function launchChrome(
           `--user-data-dir=${userDataDir}`,
           "--no-sandbox",
           "--hide-scrollbars",
-          "--enable-begin-frame-control",
+          // No --enable-begin-frame-control: with it, Chrome only draws on HeadlessExperimental.beginFrame, which the
+          // recorder never sends, so Page.captureScreenshot hangs (Chrome 159, Linux) and no frame is written (#22).
           "--run-all-compositor-stages-before-draw",
           "--disable-threaded-animation",
           "--disable-threaded-scrolling",
